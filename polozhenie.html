@@ -17,68 +17,145 @@
 html{scrollbar-color:var(--red) var(--ice);scroll-behavior:smooth}::selection{background:var(--red);color:#fff}
 body{font-family:Manrope,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
 a{color:var(--red)}a,button{cursor:pointer}
-.top{background:var(--navy);color:#fff;padding:22px clamp(16px,4vw,72px) 70px}
-.top a.lg{display:inline-flex;align-items:center;gap:12px;font-family:Unbounded;font-weight:700;font-size:17px;color:#fff;text-decoration:none}
-.top a.lg img{height:34px}
-.top .in,.doc{max-width:960px;margin:0 auto}
-.top h1{font-family:Unbounded;font-weight:900;font-size:clamp(30px,5vw,58px);line-height:1.05;margin:60px 0 14px;letter-spacing:-.02em}
-.top p{color:#c6d2e6;max-width:640px}
-.top .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;transition:.2s}.btn:hover{background:#e0142a}
-.btn.g{background:rgba(255,255,255,.1)}.btn.g:hover{background:rgba(255,255,255,.18)}
-.doc{padding:56px clamp(16px,4vw,32px) 90px}
-.doc h2{font-family:Unbounded;font-weight:700;font-size:clamp(18px,2.2vw,24px);color:var(--navy);margin:44px 0 14px;line-height:1.25}
-.doc h2:first-child{margin-top:0}
-.doc p{margin:0 0 12px;text-align:left}.doc ul{margin:0 0 14px 22px}.doc li{margin-bottom:6px}
-.doc .tw{overflow-x:auto;margin:16px 0 22px;border:1.5px solid var(--ice2);border-radius:16px}
-.doc table{border-collapse:collapse;width:100%;font-size:14px}.doc td{border-bottom:1px solid var(--ice2);border-right:1px solid var(--ice2);padding:10px 12px;vertical-align:top}
-.doc tr:first-child td{background:var(--ice);font-weight:800;color:var(--navy)}.doc tr:last-child td{border-bottom:0}.doc td:last-child{border-right:0}
-.note{background:var(--ice);border-left:4px solid var(--red);padding:16px 20px;border-radius:12px;margin-bottom:32px;color:var(--mut);font-size:15px}
-mark{background:#fff0c2;padding:0 3px;border-radius:4px}
-footer{background:var(--navy);color:#fff;padding:100px 0 40px;overflow:hidden;font-size:15px}footer a{color:inherit;text-decoration:none}
+.wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,58,.94) 0%,rgba(20,33,58,.72) 55%,rgba(20,33,58,.35) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1840px;margin:0 auto;padding:22px clamp(16px,4vw,72px) 56px}
+.hero a.lg{display:flex;width:max-content;align-items:center;gap:12px;font-family:Unbounded;font-weight:700;font-size:17px;line-height:1.6;color:#fff;text-decoration:none}
+.hero a.lg img{height:34px;filter:brightness(0) invert(1)}
+.hero a.lg{min-height:44px}@media(max-width:640px){.hero a.lg{min-height:36px}.wrap,.hero .in{padding-left:16px;padding-right:16px}}@media(max-width:360px){.hero a.lg img{height:28px}}
+.hero .lbl{display:block;margin-top:72px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff8a93}
+.hero h1{font-family:Unbounded;font-weight:900;font-size:clamp(34px,6vw,76px);line-height:1.02;margin:12px 0 16px;letter-spacing:-.02em;text-transform:uppercase}
+.hero .tag{font-size:clamp(18px,2.2vw,26px);font-weight:700;max-width:720px}
+.hero .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px;transition:.2s}.btn:hover{filter:brightness(1.12)}
+.btn.g{background:rgba(255,255,255,.12)}.btn.g:hover{background:rgba(255,255,255,.22);filter:none}
+.btn.w{background:#fff;color:var(--red)}.btn.w:hover{background:var(--ice);filter:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px)}
+.facts span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.facts b{display:block;font-family:Unbounded;font-size:clamp(16px,1.8vw,22px);margin-top:4px}
+section.s{padding:64px 0 0}
+h2{font-family:Unbounded;font-weight:700;font-size:clamp(20px,2.6vw,30px);color:var(--navy);line-height:1.2;margin-bottom:20px;text-transform:uppercase}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
+.intro p{margin-bottom:14px;font-size:17px}.intro p.lead{font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--navy);line-height:1.35}
+.intro>div:first-child{display:flex;flex-direction:column;align-self:stretch}.intro p.pull{font-family:Unbounded;font-weight:700;color:var(--red);font-size:clamp(17px,1.8vw,22px);margin-top:auto;padding-top:22px;margin-bottom:0}
+.intro>div:last-child{display:flex;flex-direction:column}.intro>div:last-child>:last-child{flex:1}
+.card{background:var(--navy);color:#fff;border-radius:24px;padding:28px}
+.card h3{font-family:Unbounded;font-size:20px;text-transform:uppercase;margin-bottom:14px}
+.card ul{list-style:none;display:grid;gap:12px}.card li{position:relative;padding-left:30px}
+.card li:before{content:"";position:absolute;left:0;top:.45em;width:16px;height:10px;border-left:3px solid #ff4a57;border-bottom:3px solid #ff4a57;transform:rotate(-45deg) translateY(-30%)}
+.call{background:var(--ice);border-radius:24px;padding:28px;margin-top:20px}
+.call h3{font-family:Unbounded;font-size:19px;color:var(--navy);text-transform:uppercase;margin-bottom:10px}.call p{margin-bottom:8px}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.specs div{border:1.5px solid var(--ice2);border-radius:16px;padding:16px 18px;background:#fff}
+.specs dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.specs dd{margin-top:4px;font-weight:800;font-size:18px;color:var(--navy);line-height:1.3}
+.tw{overflow-x:auto;border:1.5px solid var(--ice2);border-radius:16px}
+table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--ice2);font-size:16px}
+thead th{background:var(--ice);color:var(--navy);font-weight:800}tr:last-child td,tr:last-child th{border-bottom:0}
+.prize{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px}
+.prize div{border-radius:16px;padding:18px;background:var(--ice)}.prize div:first-child{background:var(--red);color:#fff}
+.prize span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.prize b{display:block;font-family:Unbounded;font-size:clamp(18px,2.2vw,28px);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--ice);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--navy)}
+.sub{color:var(--mut);margin-bottom:14px}
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kid{border:1.5px solid var(--ice2);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.kid .dist{font-family:Unbounded;font-weight:900;font-size:40px;color:var(--red);line-height:1}
+.kid h3{font-family:Unbounded;font-size:18px;color:var(--navy);text-transform:uppercase}
+.kid .meta{font-weight:800;color:var(--mut)}.kid p{flex:1}.kid .free{font-weight:800;color:var(--navy)}
+.kid .btn{align-self:flex-start;margin-top:6px}
+.band{margin-top:64px;background:var(--red);color:#fff;padding:44px 0}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.band h2{color:#fff;margin:0}
+.more{padding:64px 0 80px}
+.race-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--navy);border-radius:24px;padding:8px}
+.race-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:12px 8px;border-radius:14px;color:#e1e8f6;text-decoration:none;transition:.2s}
+.race-links a:hover{background:#1d2e4f;color:#fff}
+.race-links a[aria-current="page"]{background:#fff;color:var(--navy)}
+.race-links b{font-family:Unbounded,sans-serif;font-size:clamp(13px,1.15vw,18px);line-height:1.2}
+.race-links a[aria-current="page"] b{color:var(--red)}
+.race-links small{font-size:12px;font-weight:600;opacity:.8}
+@media(max-width:900px){.race-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.race-links{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}.race-links small{font-size:11px}}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mgrid a{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--ice2);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--navy);transition:.2s}
+.mgrid a:hover{border-color:var(--red);transform:translateY(-4px)}
+.mgrid b{font-family:Unbounded;text-transform:uppercase;font-size:14px}.mgrid span{color:var(--mut);font-size:14px}
+footer{background:var(--navy) url(img/snow.svg);color:#fff;padding:100px 0 40px;overflow:hidden;font-size:15px}footer a{color:inherit;text-decoration:none}
 footer .wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 .ftop{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:60px;margin-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
 .fcol{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .fcol b{font-family:Unbounded;font-size:13px;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin-bottom:6px}
-.fcol a{opacity:.85;transition:.2s}.fcol a:hover{opacity:1;color:#ff4a57}
+.fcol a{opacity:.85;transition:.2s} .fcol a small{display:block;font-size:12px;opacity:.6;margin-bottom:1px}
+.fcol a:hover{opacity:1;color:#ff4a57}
 .fcol .btn{margin-top:10px;padding:16px 26px;font-size:13px;font-family:Unbounded;font-weight:700;text-transform:uppercase;opacity:1;box-shadow:0 12px 30px -10px rgba(196,10,26,.6)}.fcol .btn:hover{color:#fff}
+.hero.c .in{text-align:center}.hero.c .tag{margin-left:auto;margin-right:auto}.hero.c .acts{justify-content:center}.hero.c:after{background:linear-gradient(180deg,rgba(20,33,58,.8),rgba(20,33,58,.88))}
+.intro.flip>div:first-child{order:2}
+.sq .specs div{border-radius:6px;border-width:0;border-left:4px solid var(--red);background:var(--ice)}.sq .card,.sq .call,.sq .kid{border-radius:8px}.sq .prize div,.sq .chips span{border-radius:8px}
+.pill .specs div{border-radius:999px;padding:16px 26px}
 .fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;opacity:.6}
 .soc{display:flex;gap:10px}.soc a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:.2s}.soc a:hover{background:var(--red)}.soc img{width:22px;height:22px;filter:brightness(0) invert(1)}
-@media(max-width:1000px){.ftop{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.ftop{grid-template-columns:1fr 1fr;gap:32px 20px}.fcol:last-child{grid-column:1/-1}.fcol .btn{width:100%;justify-content:center}footer{padding:60px 0 30px}.fbot{flex-direction:column;gap:8px}}
-@media print{.top{background:#fff;color:#000;padding:0}.top .acts,.top a.lg,footer{display:none}.top h1{margin-top:0}}
+@media(max-width:1000px){.ftop{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.kids{grid-template-columns:1fr}.mgrid{grid-template-columns:repeat(2,1fr)}.prize{grid-template-columns:1fr 1fr}.prize div:first-child{grid-column:1/-1}}
+@media(max-width:640px){.ftop{grid-template-columns:1fr 1fr;gap:32px 20px}.fcol:last-child{grid-column:1/-1}.fcol .btn{width:100%;justify-content:center}footer{padding:60px 0 30px}.fbot{flex-direction:column;gap:8px}.hero .lbl{margin-top:44px}.hero .acts .btn{width:100%;justify-content:center}.band .btn{width:100%;justify-content:center}}
+:root{--red:#c40a1a}.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 88% 15%,#c40a1a55,transparent 55%)}
+body{background:var(--ice)}
+.hero.sm .in{padding-bottom:44px}
+.hero.sm .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doc-wrap{max-width:1840px;margin:0 auto;padding:40px clamp(16px,4vw,72px) 0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:start}
+.toc{position:sticky;top:20px;background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin}
+.toc b{font-family:Unbounded;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:4px 12px 10px}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-radius:12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;line-height:1.35;transition:.2s}
+.toc a span{font-family:Unbounded;font-size:12px;color:var(--red);min-width:20px}
+.toc a:hover{background:var(--ice)}
+.toc a.on{background:var(--navy);color:#fff}.toc a.on span{color:#ff8a93}
+.docbody{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ds{background:#fff;border-radius:28px;padding:clamp(22px,3vw,44px);scroll-margin-top:20px}
+.ds h2{display:flex;align-items:center;gap:16px;font-family:Unbounded;font-weight:700;font-size:clamp(20px,2.3vw,30px);color:var(--navy);line-height:1.2;margin:0 0 22px;text-transform:none}
+.ds h2 .n{flex:none;display:grid;place-items:center;width:clamp(44px,4vw,58px);height:clamp(44px,4vw,58px);border-radius:16px;background:var(--red);color:#fff;font-size:clamp(18px,1.8vw,24px)}
+.ds h3{font-family:Unbounded;font-size:clamp(16px,1.6vw,20px);color:var(--navy);margin:26px 0 12px}
+.ds p{margin:0 0 12px;font-size:17px;line-height:1.65;max-width:1100px}
+.ds p.day{display:inline-block;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:8px 18px;margin:18px 0 10px;font-size:15px;max-width:none}
+.ds ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px;max-width:1100px}
+.ds li{position:relative;padding-left:26px;font-size:17px;line-height:1.6}
+.ds li:before{content:"";position:absolute;left:4px;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ds .tw{overflow-x:auto;margin:16px 0 22px;border:1.5px solid var(--ice2);border-radius:18px;max-width:1100px}
+.ds table{border-collapse:collapse;width:100%;font-size:15px}
+.ds td,.ds th{padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--ice2);border-right:1px solid var(--ice2);text-align:left}
+.ds th{background:var(--ice);color:var(--navy);font-weight:800}
+.ds tr:last-child td{border-bottom:0}.ds td:last-child,.ds th:last-child{border-right:0}
+.ds a{color:var(--red);font-weight:700;overflow-wrap:anywhere}
+.doc-wrap{padding-bottom:clamp(48px,6vw,96px)}
+@media(max-width:700px){.hero.sm .facts{grid-template-columns:1fr}}
+@media(max-width:1100px){.doc-wrap{grid-template-columns:1fr}.toc{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding:12px;border-radius:18px;gap:6px}.toc b{display:none}.toc a{flex:none;white-space:nowrap}}
+@media(max-width:640px){.ds{border-radius:20px}.ds h2{align-items:flex-start}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><a class="lg" href="./"><img src="img/mark.svg" alt="">Гонка Легкова 2027</a>
-<h1>Положение о Гонке</h1><p>Фестиваль лыжных гонок «Гонка Легкова Москва» · 12–14 февраля 2027 · Лужники</p><div class="acts"><a class="btn" href="docs/polozhenie-2027.docx" download>Скачать .docx</a><a class="btn g" href="./">← На главную</a></div></div></div>
-<main class="doc"><div class="note">Проект положения в редакции от 17.11.2026. Документ находится на согласовании и может уточняться до утверждения.</div>
-
-
-<h2>1. Общие положения</h2>
-<p>Фестиваль   (далее – Фестиваль) проводится в соответствии с Единым календарным планом физкультурных, спортивных и массовых спортивно-зрелищных мероприятий города Москвы на 2027 год (1 часть), утвержденным Департаментом спорта города Москвы (далее – Москомспорт), ЕКП №______;</p>
+<header class="hero sm"><img src="img/race-polozhenie-hero.jpg" alt="" style="object-position:50% 30%"><div class="in"><a class="lg" href="./"><img src="img/mark.svg" alt="">Гонка Легкова 2027</a>
+<span class="lbl">Документ</span><h1>Положение о Гонке</h1><p class="tag">Фестиваль лыжных гонок «Гонка Легкова Москва»</p><div class="acts"><a class="btn" href="docs/polozhenie-2027.docx" download>Скачать .docx</a><a class="btn g" href="./">← На главную</a></div><div class="facts"><div><span>Даты</span><b>12–14 февраля 2027</b></div><div><span>Место</span><b>Лужники, Москва</b></div><div><span>Дистанции</span><b>300 м – 10 км</b></div></div></div></header>
+<main class="doc-wrap"><nav class="toc" aria-label="Разделы Положения"><b>Разделы</b><a href="#s1"><span>1</span>Общие положения</a><a href="#s2"><span>2</span>Место и сроки проведения</a><a href="#s3"><span>3</span>Организаторы мероприятия</a><a href="#s4"><span>4</span>Требования к участникам и условия их допуска</a><a href="#s5"><span>5</span>Программа мероприятия</a><a href="#s6"><span>6</span>Условия подведения итогов</a><a href="#s7"><span>7</span>Награждение</a><a href="#s8"><span>8</span>Условия финансирования</a><a href="#s9"><span>9</span>Обеспечение безопасности участников и зрителей</a><a href="#s10"><span>10</span>Страхование участников</a><a href="#s11"><span>11</span>Подача заявок на участие и стартовый взнос</a><a href="#s12"><span>12</span>Плата за участие</a><a href="#s13"><span>13</span>Получение стартовых комплектов</a><a href="#s14"><span>14</span>Согласие на обработку персональных данных и фото- и видеоматериалов</a></nav>
+<div class="docbody">
+<section class="ds" id="s1"><h2><span class="n">1</span>Общие положения</h2>
+<p>Фестиваль лыжных гонок «Гонка Легкова Москва» (далее – Фестиваль) проводится в соответствии с Единым календарным планом физкультурных, спортивных и массовых спортивно-зрелищных мероприятий города Москвы на 2027 год (1 часть), утвержденным Департаментом спорта города Москвы (далее – Москомспорт), ЕКП №______;</p>
 <p>Фестиваль проводится со следующими целями:</p>
-<ul><li>привлечения жителей г. Москвы к занятиям лыжным спортом как одного из доступных видов спорта и отдыха;</li>
-<li>пропаганды физической культуры и спорта среди населения г. Москвы;</li>
-<li>выявления сильнейших спортсменов.</li>
-</ul><h2>2. Место и сроки проведения</h2>
+<ul><li>привлечения жителей г. Москвы к занятиям лыжным спортом как одного из доступных видов спорта и отдыха;</li><li>пропаганды физической культуры и спорта среди населения г. Москвы;</li><li>выявления сильнейших спортсменов.</li></ul>
+</section>
+<section class="ds" id="s2"><h2><span class="n">2</span>Место и сроки проведения</h2>
 <p>Фестиваль проводится 12-14 февраля 2027 года по адресу: ул. Лужники, д.24 Парковая территория спорткомплекса «Лужники».</p>
-<h2>3. Организаторы мероприятия</h2>
+</section>
+<section class="ds" id="s3"><h2><span class="n">3</span>Организаторы мероприятия</h2>
 <p>Общее руководство организацией и проведением Фестиваля осуществляет Департамент спорта города Москвы (далее – Москомспорт), в лице Ассоциации организаторов культурно- массовых и спортивно - зрелищных мероприятий «Новая Лига», Автономная некоммерческая организация развития спорта «Гонка Легкова» и Региональная общественная организация «Федерация лыжных гонок Москвы» (далее – Федерация).</p>
-<h2 id="participation">4. Требования к участникам и условия их допуска</h2>
-<p>4.1  лыжных гонок «Гонка Легкова Москва» (далее – Фестиваль) проводится 
-в соответствии:</p>
-<ul>
-<li>с Федеральным законом от 04 декабря 2007 года № 329-ФЗ «О физической культуре 
-и спорте в Российской Федерации»;</li>
-<li>с правилами вида спорта «лыжные гонки» (далее ПСЛГ), утвержденные приказом № 1130 от 05.12.2022 г. Министерством спорта Российской Федерации.</li>
-</ul>
+</section>
+<section class="ds" id="s4"><h2><span class="n">4</span>Требования к участникам и условия их допуска</h2>
+<p>4.1 Фестиваль лыжных гонок «Гонка Легкова Москва» (далее – Фестиваль) проводится в соответствии:</p>
+<ul><li>с Федеральным законом от 04 декабря 2007 года № 329-ФЗ «О физической культуре и спорте в Российской Федерации»;</li><li>с правилами вида спорта «лыжные гонки» (далее ПСЛГ), утвержденные приказом № 1130 от 05.12.2022 г. Министерством спорта Российской Федерации.</li></ul>
 <p>Гонка проводится свободным стилем.</p>
 <p>Участники гонки на спринт среди профессионалов среди мужчин и женщин отбираются решением оргкомитета соревнований.</p>
-<p>Старт дистанции на 10 км среди любителей будет производиться волнами в соответствии 
-с планируемой скоростью прохождения дистанции:</p>
-<p>В первую волну гонки на 10 км среди любителей попадают спортсмены, подтвердившие свой профессиональный уровень и прошедшие отбор на основании решения оргкомитета Фестиваля.</p>
-<p>Далее, начиная со второй волны, спортсмены распределяются по волнам в соответствии с планируемым финишным временем, указанным при регистрации на Фестиваль.</p>
+<p>Старт дистанции на 10 км среди любителей будет производиться волнами в соответствии с планируемой скоростью прохождения дистанции:</p>
+<ul><li>В первую волну гонки на 10 км среди любителей попадают спортсмены, подтвердившие свой профессиональный уровень и прошедшие отбор на основании решения оргкомитета Фестиваля.</li><li>Далее, начиная со второй волны, спортсмены распределяются по волнам в соответствии с планируемым финишным временем, указанным при регистрации на Фестиваль.</li></ul>
 <p>Стартовые волны будут сформированы после закрытия регистрации.</p>
 <p>Старт детских гонок на 300 метров, 1 км, 3,3 км будет производиться волнами вне зависимости от пола по 15–20 человек.</p>
 <p>Стартовые волны будут сформированы после закрытия регистрации.</p>
@@ -89,63 +166,43 @@ footer .wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 <p>на дистанции 25 км – 1 час 04 минуты для мужчин, 1 час 18 минут для женщин</p>
 <p>на дистанции 50 км – 2 часа 20 минут для мужчин, 3 часа 00 минут для женщин.</p>
 <p>В первой волне стартуют 200 участников.</p>
-<p>Подтверждение квалификационного результата (копия протокола или ссылка на онлайн-протокол) необходимо направить на электронную почту info@legkovrace.ru до 01.02.2027. В случае отсутствия подтверждения квалификационного результата регистрация в первую волну аннулируется.</p>
-<p><strong>Уточнение к проекту:</strong> сроки регистрации на взрослые дистанции требуют подтверждения. Ниже приведены даты из проекта от 17 ноября.</p>
+<p>Подтверждение квалификационного результата (копия протокола или ссылка на онлайн-протокол) необходимо направить на электронную почту <a href="mailto:info@legkovrace.ru">info@legkovrace.ru</a> до 01.02.2027. В случае отсутствия подтверждения квалификационного результата регистрация в первую волну аннулируется.</p>
 <p>Регистрация в первую волну завершается 01 февраля 2026 года или ранее при достижении лимита участников.</p>
 <p>Регистрация во вторую и следующие волны гонки на 10 км среди любителей, а также на Скорость у любителей завершается 08 февраля 2026 года или ранее при достижении лимита участников.</p>
 <p>Дополнительная регистрация для гонки на 10 км у любителей, а также на гонку Скорость среди любителей, после окончания срока регистрации, не предусмотрена.</p>
 <p>Дополнительная регистрация для всех детских стартов (для участников 16 лет и младше) в дни проведения Фестиваля не предусмотрена.</p>
 <p>Регистрация на все детские старты заканчивается 08 февраля 2027 года или ранее, при достижении лимита участников на каждой дистанции.</p>
 <p>Участник будет дисквалифицирован в случае:</p>
-<ul>
-<li>если он принимает участие в Фестивале на ложных основаниях или под чужим номером;</li>
-<li>если он угрожает безопасности людей, сохранности имущества, является причиной травмы 
-или ущерба;</li>
-<li>если он проходит более одного этапа в эстафете;</li>
-<li>несанкционированного перехода из одной стартовой волны в другую;</li>
-<li>ложного указания планируемой скорости прохождения дистанции на основании подложных протоколов.</li>
-</ul>
-<p>4.2 Возраст участника для определения возрастных групп определяется по состоянию на 12 февраля 2027 года.</p>
-<p>Всем участникам необходимо при себе иметь:</p>
-<p>Полис обязательного медицинского страхования (ОМС);</p>
-<p>Индивидуальный (или коллективный) медицинский допуск, подтверждающий состояние здоровья и возможность допуска к соревнованию, согласно требованиям приказа Минздрава России от 23 октября 2020 г. № 1144н «Об утверждении порядка организации оказания медицинской помощи лицам, занимающимся физической культурой и спортом (в том числе при подготовке и проведении физкультурных мероприятий и спортивных мероприятий), включая порядок медицинского осмотра лиц, желающих пройти спортивную подготовку, заниматься физической культурой и спортом в организациях и (или) выполнить нормативы испытаний (тестов) Всероссийского физкультурно-спортивного комплекса «Готов к труду и обороне» (ГТО)» и форм медицинских заключений о допуске к участию физкультурных и спортивных мероприятиях» с указанием вида спорта «лыжные гонки» и дистанции, на которой участник планирует выступать;</p>
-<p>Согласие на обработку персональных данных спортсмена в соответствии 
-с Федеральным законом от 27 июля 2006 г. № 125-ФЗ «О персональных данных» и согласие разрешенных субъектом персональных данных (спортсменом) для распространения (публикации) 
-в целях в части учета результатов соревнований, обработки и публикации протоколов соревнований, прохождения процедуры присвоения спортивных званий и разрядов, опросов 
-по результатам соревнований о качестве предоставляемых услуг согласно приложению 1 
-к настоящему Положению;</p>
-<p>Заявление, в соответствии с которым участник берет на себя ответственность 
-за состояние своего здоровья, подтверждает отсутствие противопоказаний, препятствующих участию в соревновании, а также полностью снимает с организаторов соревнований ответственность за возможный ущерб здоровью, полученный участником во время соревнований (заявление находится на сайте и на стойке выдачи стартовых пакетов);</p>
-<p>Документ, удостоверяющий личность.</p>
+<ul><li>если он принимает участие в Фестивале на ложных основаниях или под чужим номером;</li><li>если он угрожает безопасности людей, сохранности имущества, является причиной травмы или ущерба;</li><li>если он проходит более одного этапа в эстафете;</li><li>несанкционированного перехода из одной стартовой волны в другую;</li><li>ложного указания планируемой скорости прохождения дистанции на основании подложных протоколов.</li></ul>
+<p>4.2 Возраст участника для определения возрастных групп определяется по состоянию на 31 декабря 2027 года.</p>
+<p><strong>Всем</strong> участникам необходимо при себе иметь:</p>
+<ul><li>Полис обязательного медицинского страхования (ОМС);</li><li>Индивидуальный (или коллективный) медицинский допуск, подтверждающий состояние здоровья и возможность допуска к соревнованию, согласно требованиям приказа Минздрава России от 23 октября 2020 г. № 1144н «Об утверждении порядка организации оказания медицинской помощи лицам, занимающимся физической культурой и спортом (в том числе при подготовке и проведении физкультурных мероприятий и спортивных мероприятий), включая порядок медицинского осмотра лиц, желающих пройти спортивную подготовку, заниматься физической культурой и спортом в организациях и (или) выполнить нормативы испытаний (тестов) Всероссийского физкультурно-спортивного комплекса «Готов к труду и обороне» (ГТО)» и форм медицинских заключений о допуске к участию физкультурных и спортивных мероприятиях» с указанием вида спорта «лыжные гонки» и дистанции, на которой участник планирует выступать;</li><li>Согласие на обработку персональных данных спортсмена в соответствии с Федеральным законом от 27 июля 2006 г. № 125-ФЗ «О персональных данных» и согласие разрешенных субъектом персональных данных (спортсменом) для распространения (публикации) в целях в части учета результатов соревнований, обработки и публикации протоколов соревнований, прохождения процедуры присвоения спортивных званий и разрядов, опросов по результатам соревнований о качестве предоставляемых услуг согласно приложению 1 к настоящему Положению;</li><li>Заявление, в соответствии с которым участник берет на себя ответственность за состояние своего здоровья, подтверждает отсутствие противопоказаний, препятствующих участию в соревновании, а также полностью снимает с организаторов соревнований ответственность за возможный ущерб здоровью, полученный участником во время соревнований (заявление находится на сайте и на стойке выдачи стартовых пакетов);</li><li>Документ, удостоверяющий личность.</li></ul>
 <p>Иные документы неустановленной формы к рассмотрению не принимаются.</p>
-<p>Для несовершеннолетних участников Фестиваля дополнительно, в обязательном порядке, необходимо предоставить:</p>
-<p>заявление от законного представителя (родителя), в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает 
-с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований. Бланк заявления предоставляется организатором;</p>
-<p>документа, удостоверяющего личность несовершеннолетнего участника;</p>
-<p>документа, удостоверяющего личность законного представителя.</p>
-<p>4.4 Категории участников</p>
-<div class="tw"><table><tr><td>Пол</td><td>Группа, возраст (лет)</td><td>Дистанция</td></tr><tr><td>мальчики и девочки</td><td>0 – 6</td><td>300 метров</td></tr><tr><td>мальчики и девочки</td><td>7 – 10</td><td>1 км</td></tr><tr><td>мальчики и девочки</td><td>11 – 16</td><td>3,3 км</td></tr><tr><td>мужчины и женщины<br>(скорость с раздельным стартом у любтелей)</td><td>     17 и старше</td><td>            3,3 км</td></tr><tr><td>мужчины и женщины<br>(спринт у профессионалов)</td><td>     17 и старше</td><td>            1,8 км</td></tr><tr><td>мужчины и женщины</td><td>17 и старше</td><td>10 км</td></tr><tr><td>мужчины и женщины (гонка звезд)</td><td>17 и старше</td><td>6 этапов по 300 метров<br>(командный спринт)</td></tr><tr><td>мужчины и женщины (гонка влюбленных)</td><td>17 и старше</td><td>2 этапа по 2км<br>(эстафета)</td></tr></table></div>
-<p>4.5 Основанием для допуска участника к Фестивалю является наличие у него медицинского заключения, выданного не ранее 15 августа 2026 года, о допуске к участию в соревнованиях 
-по лыжным гонкам на заявленную дистанцию либо большую.</p>
+<p>Для несовершеннолетних участников Фестиваля <strong>дополнительно,</strong> в обязательном порядке, необходимо предоставить:</p>
+<ul><li>заявление от законного представителя (родителя), в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований. Бланк заявления предоставляется организатором;</li><li>документа, удостоверяющего личность несовершеннолетнего участника;</li><li>документа, удостоверяющего личность законного представителя.</li></ul>
+<h3>4.4 Категории участников</h3>
+<div class="tw"><table><tr><th>Пол</th><th>Группа, возраст (лет)</th><th>Дистанция</th></tr><tr><td>мальчики и девочки</td><td>0 – 6</td><td>300 метров</td></tr><tr><td>мальчики и девочки</td><td>7 – 10</td><td>1 км</td></tr><tr><td>мальчики и девочки</td><td>11 – 16</td><td>3,3 км</td></tr><tr><td>мужчины и женщины<br>(скорость с раздельным стартом у любтелей)</td><td>17 и старше</td><td>3,3 км</td></tr><tr><td>мужчины и женщины<br>(спринт у профессионалов)</td><td>17 и старше</td><td>1,8 км</td></tr><tr><td>мужчины и женщины</td><td>17 и старше</td><td>10 км</td></tr><tr><td>мужчины и женщины (гонка звезд)</td><td>17 и старше</td><td>6 этапов по 300 метров<br>(командный спринт)</td></tr><tr><td>мужчины и женщины (гонка влюбленных)</td><td>17 и старше</td><td>2 этапа по 2км<br>(эстафета)</td></tr></table></div>
+<p>4.5 Основанием для допуска участника к Фестивалю является наличие у него медицинского заключения, выданного не ранее 15 августа 2026 года, о допуске к участию в соревнованиях по лыжным гонкам на заявленную дистанцию либо большую.</p>
 <p>4.6 Медицинское заключение должно быть выдано медицинской организацией с лицензией на осуществление медицинской деятельности, содержать печать медицинской организации, подпись и печать врача, дату выдачи, Ф.И.О. участника.</p>
-<p>Допуск к мероприятию определяется по документу, удостоверяющему личность. К участию в Фестивале допускаются спортсмены, прошедшие предварительную регистрацию на сайте организатора в сети Интернет https://legkov.sport.mos.ru. Каждый участник Фестиваля должен иметь экипировку, соответствующую требованиям правил вида спорта «лыжные гонки».</p>
-<h2>5. Программа мероприятия</h2>
-<p>5.1 Предварительная спортивная программа</p>
-<div class="tw"><table><tr><td>Дата</td><td>Основные соревнования</td></tr><tr><td>12 февраля, пятница</td><td>ГОНКА ЛЕГКОВА.СКОРОСТЬ для любителей</td></tr><tr><td></td><td>Пролог профессионалов, раздельный старт через 30 секунд</td></tr><tr><td>13 февраля, суббота</td><td>ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ на 10 км</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ</td></tr><tr><td>14 февраля, воскресенье</td><td>ГОНКА ЛЕГКОВА.ДЕТИ</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ЗВЕЗДЫ (эстафета)</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ (Спринт у мужчин и женщин:<br>1/4 финала, 1/2 финала, финалы)</td></tr></table></div>
-<p>12 февраля 2027 года (конференц-зал отеля)</p>
+<p>Допуск к мероприятию определяется по документу, удостоверяющему личность. К участию в Фестивале допускаются спортсмены, прошедшие предварительную регистрацию на сайте организатора в сети Интернет <a href="https://legkov.sport.mos.ru" target="_blank" rel="noopener noreferrer">https://legkov.sport.mos.ru</a>. Каждый участник Фестиваля должен иметь экипировку, соответствующую требованиям правил вида спорта «лыжные гонки».</p>
+</section>
+<section class="ds" id="s5"><h2><span class="n">5</span>Программа мероприятия</h2>
+<h3>5.1 Предварительная спортивная программа</h3>
+<div class="tw"><table><tr><th><strong>Дата</strong></th><th><strong>Основные соревнования</strong></th></tr><tr><td><strong>12 февраля, пятница</strong></td><td>ГОНКА ЛЕГКОВА.СКОРОСТЬ для любителей</td></tr><tr><td></td><td>Пролог профессионалов, раздельный старт через 30 секунд</td></tr><tr><td><strong>13 февраля, суббота</strong></td><td>ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ на 10 км</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ</td></tr><tr><td><strong>14 февраля, воскресенье</strong></td><td>ГОНКА ЛЕГКОВА.ДЕТИ</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ЗВЕЗДЫ (эстафета)</td></tr><tr><td></td><td>ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ (Спринт у мужчин и женщин:<br>1/4 финала, 1/2 финала, финалы)</td></tr></table></div>
+<p class="day">12 февраля 2027 года (конференц-зал отеля)</p>
 <p>ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ (спринт), жеребьевка</p>
-<p>12 февраля 2027 года (Парковая территория спорткомплекса «Лужники»)</p>
+<p class="day">12 февраля 2027 года (Парковая территория спорткомплекса «Лужники»)</p>
 <p>08:00 – 21:00 – выдача стартовых комплектов;</p>
 <p>09:00 – 19:30 – ГОНКА ЛЕГКОВА.СКОРОСТЬ (гонка на 3,3 км с раздельным стартом).</p>
 <p>14:40 – 15:20 Пролог ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ (движение на трассе для любителей ограничено)</p>
 <p>19:30 – закрытие старта на скорость у любителей</p>
 <p>19:30 – 20:00 – завершение прохождения дистанции на скорость у любителей</p>
-<p>13 февраля 2027 года (Парковая территория спорткомплекса «Лужники»)</p>
+<p class="day">13 февраля 2027 года (Парковая территория спорткомплекса «Лужники»)</p>
 <p>08:00 – 21:00 – выдача стартовых комплектов;</p>
 <p>09:30 – старт первой волны дистанции 10 км ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ;</p>
 <p>17:15 – завершение старта последней волны дистанции 10 км ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ</p>
 <p>17:30 – старт дистанции ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ (2 этапа по 2 км, эстафета).</p>
-<p>14 февраля 2027 года (Парковая территория спорткомплекса «Лужники»)</p>
+<p class="day">14 февраля 2026 года (Парковая территория спорткомплекса «Лужники»)</p>
 <p>08:00-11:30 – выдача стартовых комплектов;</p>
 <p>09:00 – старт ГОНКА ЛЕГКОВА.ДЕТИ на 3,3 км;</p>
 <p>10:00 – старт ГОНКА ЛЕГКОВА.ДЕТИ на 1 км;</p>
@@ -153,20 +210,18 @@ footer .wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 <p>12:00 – окончание детских стартов;</p>
 <p>13:00 – 15:00 – ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ (спринт у мужчин и женщин:</p>
 <p>1/4 финала, 1/2 финала, финалы) и ГОНКА ЛЕГКОВА.ЗВЕЗДЫ (эстафета)</p>
-<p>Расписание стартов может быть изменено, актуальное и подробное расписание Фестиваля,будет размещено в инфо каталоге на сайте https://legkov.sport.mos.ru</p>
-<p>5.2</p>
-<p>Длина круга для ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ на 10 км ГОНКА ЛЕГКОВА.СКОРОСТЬ – 3,3 км.</p>
+<p>Расписание стартов может быть изменено, актуальное и подробное расписание Фестиваля,будет размещено в инфо каталоге на сайте <a href="https://legkov.sport.mos.ru" target="_blank" rel="noopener noreferrer">https://legkov.sport.mos.ru</a></p>
+<p>5.2 Длина круга для ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ на 10 км ГОНКА ЛЕГКОВА.СКОРОСТЬ – 3,3 км.</p>
+<p>Гонка на 10 км проходит в 3 круга.</p>
+<p>Гонка на 3,3 км проходит в один круг.</p>
 <p>Длина круга для ГОНКА ЛЕГКОВА.ПРОФЕССИОНАЛЫ, (СПРИНТ) – 1,8 км.</p>
 <p>Контрольное время прохождения гонки на 10 км (любители) – 1 час 10 минут.</p>
 <p>В рамках ГОНКИ ЛЕГКОВА.ЛЮБИТЕЛИ может проводится отдельный зачет для корпоративных участников, среди команд партнеров Фестиваля лыжных гонок «ГОНКА ЛЕГКОВА МОСКВА».</p>
 <p>ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ проводится в формате эстафеты и состоит из двух этапов по 2км.</p>
-<p>Участие в ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ предполагает строгое соблюдения правила: в команде регистрируется 1 участник женского пола и 1 участник мужского пола. В случае нарушения данного правила, регистрация будет аннулирована, денежные средства возвращены 
-в соответствии с условиями договора публичной оферты, опубликованном на сайте .</p>
+<p>Участие в ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ предполагает строгое соблюдения правила: в команде регистрируется 1 участник женского пола и 1 участник мужского пола. В случае нарушения данного правила, регистрация будет аннулирована, денежные средства возвращены в соответствии с условиями договора публичной оферты, опубликованном на сайте <a href="https://legkov.sport.mos.ru" target="_blank" rel="noopener noreferrer">https://legkov.sport.mos.ru</a>.</p>
 <p>При регистрации на ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ, участники в обязательном порядке указывают на регистрационном сайте название своей команды. Организатор оставляет за собой право редактировать название команды, чтобы избежать использование нецензурных слов.</p>
 <p>ГОНКА ЛЕГКОВА.ДЕТИ</p>
-<p>на 300 метров проходит в один круг.</p>
-<p>на 1 км проходит в один круг.</p>
-<p>на 3,3 км проходит в один круг.</p>
+<ul><li>на 300 метров проходит в один круг.</li><li>на 1 км проходит в один круг.</li><li>на 3,3 км проходит в один круг.</li></ul>
 <p>Протяженность и конфигурация трассы могут быть изменены в связи с погодными или иными условиями.</p>
 <p>В случае, если участник решил прервать соревнование, он должен проинформировать об этом ближайшего судью. Медицинский персонал, организаторы и судьи Фестиваля вправе отозвать участника с трассы, если они сочтут это необходимым.</p>
 <p>Организаторы и судейская бригада имеют право дисквалифицировать участника, если он не следует установленной трассе, мешает другим участникам или иным образом препятствует проведению соревнований.</p>
@@ -176,35 +231,29 @@ footer .wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 <p>В случае невозврата (утраты или повреждения) чипа получившим его участником стоимость многоразового чипа электронного хронометража в размере 80 Евро (в рублевом эквиваленте по курсу ЦБ РФ на дату получения чипа) подлежит возмещению за счёт средств участника.</p>
 <p>5.4 В случае, если температура воздуха в самой холодной точке трассы будет ниже -20˚С, Оргкомитет (Жюри) Фестиваля может принять решение о переносе, изменении формата или отмене Фестиваля.</p>
 <p>В случае переноса соревнований в связи с резким понижением или повышением температуры, погодными условиями и, как следствие, неудовлетворительным состоянием трассы (недостаточное количество или отсутствие снежного покрова) Оргкомитет (Жюри) принимает решение о назначении новой даты соревнований без дополнительной оплаты.</p>
-<p>Участники, оплатившие регистрационный взнос, впоследствии допускаются к перенесенным соревнованиям без дополнительной оплаты. Если спортсмен решает не принимать участие 
-в перенесенных соревнованиях – взнос не возвращается.</p>
-<p>В случае отмены спортивных соревнований по погодным условиям или обстоятельствам непреодолимой силы, включая эпидемиологическую обстановку в регионе (форс-мажор), регистрационный взнос не возвращается. Оргкомитетом будут предложены для участников варианты компенсации материальных затрат в виде скидок при оплате стартовых взносов 
-на следующих мероприятиях.</p>
+<p>Участники, оплатившие регистрационный взнос, впоследствии допускаются к перенесенным соревнованиям без дополнительной оплаты. Если спортсмен решает не принимать участие в перенесенных соревнованиях – взнос не возвращается.</p>
+<p>В случае отмены спортивных соревнований по погодным условиям или обстоятельствам непреодолимой силы, включая эпидемиологическую обстановку в регионе (форс-мажор), регистрационный взнос не возвращается. Оргкомитетом будут предложены для участников варианты компенсации материальных затрат в виде скидок при оплате стартовых взносов на следующих мероприятиях.</p>
 <p>В случае отсутствия участника на старте во время начала гонки по любым причинам, включая обстоятельства непреодолимой силы, оплаченный взнос не возвращается.</p>
-<h2>6. Условия подведения итогов</h2>
+</section>
+<section class="ds" id="s6"><h2><span class="n">6</span>Условия подведения итогов</h2>
 <p>6.1 Фестиваль проводится в форме личного первенства.</p>
-<p>6.2 Определение победителей и призеров Фестиваля осуществляется
-в соответствии с правилами вида спорта «лыжные гонки», утвержденными приказом Министерством спорта Российской Федерации от 01.11.2017 № 949 «Правила вида спорта «лыжные гонки».</p>
+<p>6.2 Определение победителей и призеров Фестиваля осуществляется в соответствии с правилами вида спорта «лыжные гонки», утвержденными приказом Министерством спорта Российской Федерации от 01.11.2017 № 949 «Правила вида спорта «лыжные гонки».</p>
 <p>6.3 Победитель определяется по лучшему времени в каждой категории.</p>
-<p>6.4 Оригиналы протоколов проведения Фестиваля, заверенные печатью
-и подписью главного судьи и секретаря, направляются в Департамент спорта города Москвы 
-в течение 3 дней после проведения Мероприятия.</p>
+<p>6.4 Оригиналы протоколов проведения Фестиваля, заверенные печатью и подписью главного судьи и секретаря, направляются в Департамент спорта города Москвы в течение 3 дней после проведения Мероприятия.</p>
 <p>6.5. Итоговый протокол является окончательным и изменениям не подлежит.</p>
-<h2>7. Награждение</h2>
+</section>
+<section class="ds" id="s7"><h2><span class="n">7</span>Награждение</h2>
 <p>7.1 На дистанциях 10 км среди любителей, победители определяются по чистому времени (NET TIME).</p>
 <p>На дистанции ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ (2 этапа по 2 км, эстафета), победители определяются по сумме чистого времени (NET TIME) каждого из участников команды (складывается чистое время мужчины и женщины).</p>
 <p>На дистанциях 1 км, 3,3 км победители определяются по чистому времени (NET TIME).</p>
 <p>7.2 Мужчины и женщины, занявшие с 1-го по 6 место в спринте среди профессионалов, награждаются денежными призами, в следующем размере:</p>
-<p>1 место – 600 000 руб., 2 место – 450 000 руб., 3 место – 300 000 руб., 4 место – 200 000 руб., 5 место – 150 000 руб., 6 место – 100 000 руб.</p>
+<p>1 место – 600 000 руб., 2 место – 450 000 руб., 3 место – 300 000 руб., 4 место – 200 000 руб., 5 место – 150 000 руб., 6 место – 100 000 руб.</p>
 <p>Мужчины и женщины, занявшие с 1 по 3 место в спринте среди профессионалов, также награждаются медалями и кубками.</p>
-<p>Мужчины и женщины, занявшие с 1 по 3 место на дистанции 10 км среди любителей, 
-в абсолютном зачете, награждаются медалями, кубками и денежными призам, в следующем размере:</p>
-<p>1 место – 100 000 руб., 2 место – 60 000 руб., 3 место – 40 000 руб.</p>
-<p>В рамках ГОНКИ ЛЕГКОВА.ЛЮБИТЕЛИ может проводиться отдельное подведение итогов 
-по чистому времени (NET TIME) и отдельное награждение за 1, 2 и 3 место для корпоративных участников, среди команд партнеров Фестиваля лыжных гонок «ГОНКА ЛЕГКОВА МОСКВА».</p>
+<p>Мужчины и женщины, занявшие с 1 по 3 место на дистанции 10 км среди любителей, в абсолютном зачете, награждаются медалями, кубками и денежными призам, в следующем размере:</p>
+<p>1 место – 100 000 руб., 2 место – 60 000 руб., 3 место – 40 000 руб.</p>
+<p>В рамках ГОНКИ ЛЕГКОВА.ЛЮБИТЕЛИ может проводиться отдельное подведение итогов по чистому времени (NET TIME) и отдельное награждение за 1, 2 и 3 место для корпоративных участников, среди команд партнеров Фестиваля лыжных гонок «ГОНКА ЛЕГКОВА МОСКВА».</p>
 <p>Участники Фестиваля, стартующие в категории профессионалов в спринте у мужчин и женщин, и принимающие участие в гонке на 10 км у любителей, не могут стать победителями и призерами в категории 10 км (любители) и не попадают на пьедестал награждения ни в абсолютной категории, ни в возрастной категории.</p>
-<p>Мужчины и женщины, на дистанции 10 км награждаются медалями 
-и кубками в следующих возрастных категориях: 17-18 лет, 19-24 лет, 25-29 лет, 30-34 лет, 35-39 лет, 40-44 лет, 45-49 лет, 50-54 лет,55-59 лет, 60-64 лет, 65-69 лет, 70-74 лет и 75 лет и старше. Победители и призеры в абсолютном зачете среди любителей, не принимают участие в церемонии награждения по возрастным группам.</p>
+<p>Мужчины и женщины, на дистанции 10 км среди любителей награждаются медалями и кубками в следующих возрастных категориях: 17-18 лет, 19-24 лет, 25-29 лет, 30-34 лет, 35-39 лет, 40-44 лет, 45-49 лет, 50-54 лет, 55-59 лет, 60-64 лет, 65-69 лет, 70-74 лет и 75 лет и старше. Победители и призеры в абсолютном зачете среди любителей, не принимают участие в церемонии награждения по возрастным группам.</p>
 <p>Мальчики и девочки на дистанциях 1 км, 3,3 км награждаются кубками и медалями за 1-3 место в следующих возрастных категориях: 7-8 лет, 9-10 лет, 11-12 лет, 13-14 лет, 15-16 лет.</p>
 <p>Все мальчики и девочки финишировавшие на дистанциях 1 км и 3,3 км получают медаль финишера по итогам гонки.</p>
 <p>Все мальчики и девочки на дистанции 300 метров получают медаль финишера по итогам гонки. Победители и призеры в детской гонке на дистанции 300 метров не определяются.</p>
@@ -212,116 +261,97 @@ footer .wrap{max-width:1840px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
 <p>Победители и призеры ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ (2 этапа по 2км, эстафета) награждаются кубками и медалями.</p>
 <p>7.3 Все финишировавшие участники ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ на 10 км и ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ награждаются памятными медалями.</p>
 <p>Все участники ГОНКА ЛЕГКОВА.СКОРОСТЬ получают медаль финишера по итогам первого соревновательного дня (12 февраля 2027).</p>
-<p>7.4 В случае неявки победителя или призера на церемонию награждения, организаторы 
-не вручают никаким способом медали и призы, не явившимся на церемонию награждения участникам, в дни, последующие церемонии награждения и не принимают по этому поводу никаких претензий. Повторно на церемонию награждения никто не вызывается.</p>
+<p>7.4 В случае неявки победителя или призера на церемонию награждения, организаторы не вручают никаким способом медали и призы, не явившимся на церемонию награждения участникам, в дни, последующие церемонии награждения и не принимают по этому поводу никаких претензий. Повторно на церемонию награждения никто не вызывается.</p>
 <p>7.5 Протесты:</p>
 <p>В течение 15 минут после публикации неофициального протокола или финиша победителя соответствующего забега.</p>
 <p>Протесты рассматриваются до начала церемонии награждения.</p>
-<p>После начала церемонии награждения протесты
-не принимаются.</p>
-<p>7.6. АНО РС «Гонка Легкова», являясь налоговым агентом, при выплате денежных призов производит удержание налога на доход физических лиц в размере 13 %, в соответствии 
-с действующим законодательством.</p>
-<h2>8. Условия финансирования</h2>
-<p>8.1 Фестиваль проводится на основе средств Организаторов, взносов компаний-партнеров , а также на основе регистрационных взносов участников.</p>
+<p>После начала церемонии награждения протесты не принимаются.</p>
+<p>7.6. АНО РС «Гонка Легкова», являясь налоговым агентом, при выплате денежных призов производит удержание налога на доход физических лиц в размере 13 %, в соответствии с действующим законодательством.</p>
+</section>
+<section class="ds" id="s8"><h2><span class="n">8</span>Условия финансирования</h2>
+<p>8.1 Фестиваль проводится на основе средств Организаторов, взносов компаний-партнеров Фестиваля, а также на основе регистрационных взносов участников.</p>
 <p>8.2 Расходы по направлению команд и участников на Фестиваль несут командирующие организации или участники за счет собственных средств.</p>
-<p>8.3 Финансовые расходы, связанные с питанием участников в д проведения , обеспечиваются за счет командирующей организации или за счет собственных средств участников.</p>
-<h2>9. Обеспечение безопасности участников и зрителей</h2>
-<p>9.1  проводтся в строгом соответствии с временным положением о порядке организации и проведения, массовых культурно - просветительских, театрально – зрелищных, спортивных и рекламных мероприятий в г. Москве от 05.10.2000 г. № 1054-РМ и приказом Москомспорта от 08.08.2003 г. № 627-а «Об усилении общественной безопасности в учреждениях, подведомственных Москомспорту».</p>
-<p>9.2. Оказание скорой медицинской помощи осуществляется в соответствии с приказом Министерства здравоохранения РФ от 23 октября 2020 г. № 1144н «Об утверждении  порядка организации оказания медицинской помощи лицам, занимающимся физической культурой и спортом (в том числе при подготовке и проведении физкультурных мероприятий и спортивных мероприятий), включая порядок медицинского осмотра лиц, желающих пройти спортивную подготовку, заниматься физической культурой и спортом в организациях и (или) выполнить нормативы испытаний (тестов) Всероссийского физкультурно-спортивного комплекса «Готов к труду и обороне» и форм медицинских заключений о допуске к участию физкультурных и спортивных мероприятиях».</p>
-<h2>10. Страхование участников</h2>
-<p>10.1 Все участники должны иметь при себе полис обязательного медицинского страхования (ОМС), в случае если потребуется необходимость оказания скорой медицинской помощи</p>
-<h2>11. Подача заявок на участие и стартовый взнос</h2>
-<p>11.1 Индивидуальные и командные заявки подаются организаторам лыжной гонки: предварительная регистрация на сайте: .</p>
+<p>8.3 Финансовые расходы, связанные с питанием участников в дни проведения Фестиваля, обеспечиваются за счет командирующей организации или за счет собственных средств участников.</p>
+</section>
+<section class="ds" id="s9"><h2><span class="n">9</span>Обеспечение безопасности участников и зрителей</h2>
+<p>9.1 Фестиваль проводится в строгом соответствии с временным положением о порядке организации и проведения, массовых культурно - просветительских, театрально – зрелищных, спортивных и рекламных мероприятий в г. Москве от 05.10.2000 г. № 1054-РМ и приказом Москомспорта от 08.08.2003 г. № 627-а «Об усилении общественной безопасности в учреждениях, подведомственных Москомспорту».</p>
+<p>9.2. Оказание скорой медицинской помощи осуществляется в соответствии с приказом Министерства здравоохранения РФ от 23 октября 2020 г. № 1144н «Об утверждении порядка организации оказания медицинской помощи лицам, занимающимся физической культурой и спортом (в том числе при подготовке и проведении физкультурных мероприятий и спортивных мероприятий), включая порядок медицинского осмотра лиц, желающих пройти спортивную подготовку, заниматься физической культурой и спортом в организациях и (или) выполнить нормативы испытаний (тестов) Всероссийского физкультурно-спортивного комплекса «Готов к труду и обороне» и форм медицинских заключений о допуске к участию физкультурных и спортивных мероприятиях».</p>
+</section>
+<section class="ds" id="s10"><h2><span class="n">10</span>Страхование участников</h2>
+<p>10.1 Все участники Фестиваля должны иметь при себе полис обязательного медицинского страхования (ОМС), в случае если потребуется необходимость оказания скорой медицинской помощи</p>
+</section>
+<section class="ds" id="s11"><h2><span class="n">11</span>Подача заявок на участие и стартовый взнос</h2>
+<p>11.1 Индивидуальные и командные заявки подаются организаторам лыжной гонки: <strong>предварительная регистрация на сайте: </strong><a href="https://legkov.sport.mos.ru" target="_blank" rel="noopener noreferrer">https://legkov.sport.mos.ru</a><strong>.</strong></p>
 <p>11.2 Стартовые номера участникам присваиваются после окончания регистрации. Присвоение стартовых номеров будет производиться компьютером, выдача номеров осуществляется согласно расписанию.</p>
-<p>Информация о присвоенном стартовом номере будет выслана участникам по смс
-на мобильный телефон, а также на электронную почту, указанные в анкете регистрации.</p>
-<p>11.3 Вся информация, указанная в заявках на участие, рассматривается исключительно 
-в комиссии по допуску и не передается третьим лицам.</p>
+<p>Информация о присвоенном стартовом номере будет выслана участникам по смс на мобильный телефон, а также на электронную почту, указанные в анкете регистрации.</p>
+<p>11.3 Вся информация, указанная в заявках на участие, рассматривается исключительно в комиссии по допуску и не передается третьим лицам.</p>
 <p>11.4 Зарегистрированным считается участник, который подал заявку и оплатил стартовый взнос и получил подтверждение от организаторов.</p>
 <p>11.5 Количество слотов ограничено и суммарно составляет 3 500 на все взрослые дистанции (скорость, любители, любовь и лыжи) и 1500 слотов на все детские дистанции (300 метров, 1 км, 3,3 км).</p>
-<ul>
-<li>Участник должен соревноваться под своим номером</li>
-</ul>
-<h2>12. Плата за участие</h2>
-<p>12.1 Участие в соревновании необходимо оплатить после заполнения регистрационной анкеты. Способы оплаты: платежные карты Visa, Visa Electron, MasterCard, Maestro, МИР.</p>
+<p>Участник должен соревноваться под своим номером.</p>
+</section>
+<section class="ds" id="s12"><h2><span class="n">12</span>Плата за участие</h2>
+<p>12.1 Участие в соревновании необходимо оплатить после заполнения регистрационной анкеты. Способы оплаты: платежные карты Visa, Visa Electron, MasterCard, Maestro, МИР.</p>
 <p>В плату за участие входит подготовка стартового городка, трассы, стартовый номер, хронометраж, медаль финишера, результат в заключительном протоколе, обслуживание в пунктах питания, электронный сертификат участника, содержащий имя, время и место.</p>
 <p>12.2. Стартовый взнос делится на несколько ценовых групп по принципу времени приобретения – от самой низкой цены за первые слоты, до самой высокой за последние слоты. Цена на слоты не зависит от выбранной дистанции.</p>
 <p>12.3. Стоимость участия в зависимости от слота:</p>
-<p>ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ (дистанция 10 км).</p>
-<div class="tw"><table><tr><td>Слоты</td><td>Стоимость</td></tr><tr><td>1 - 500</td><td>2500 рублей</td></tr><tr><td>501 - 1500</td><td>3000 рублей</td></tr><tr><td>1501 - 2000</td><td>3500 рублей</td></tr></table></div>
+<p>ГОНКА ЛЕГКОВА.ЛЮБИТЕЛИ (Дистанция 10 км).</p>
+<div class="tw"><table><tr><th>Слоты</th><th>Стоимость</th></tr><tr><td>1 - 500</td><td>2500 рублей</td></tr><tr><td>501 - 1500</td><td>3000 рублей</td></tr><tr><td>1501 - 2000</td><td>3500 рублей</td></tr></table></div>
 <p>ГОНКА ЛЕГКОВА.СКОРОСТЬ (гонка на 3,3 км с раздельным стартом)</p>
-<div class="tw"><table><tr><td>Слоты</td><td>Стоимость</td></tr><tr><td>1-800</td><td>      1000 рублей *</td></tr></table></div>
+<div class="tw"><table><tr><th>Слоты</th><th>Стоимость</th></tr><tr><td>1-800</td><td>1000 рублей *</td></tr></table></div>
 <p>*на участие только в ГОНКА ЛЕГКОВА.СКОРОСТЬ (гонка на 3,3 км свободным стилем с раздельным стартом).</p>
 <p>При регистрации и оплате за категорию 10 км (любители), участники получают возможность зарегистрироваться в категорию ГОНКА ЛЕГКОВА.СКОРОСТЬ (гонка на 3,3 км свободным стилем с раздельным стартом) со скидкой 50 %.</p>
-<p>ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ. Длина этапа требует подтверждения: в разных разделах проекта указаны 2 и 2,5 км.</p>
-<div class="tw"><table><tr><td>Слоты</td><td>Стоимость</td></tr><tr><td>1-250</td><td>2500 рублей 
-(с команды из 2 человек)</td></tr></table></div>
+<p>ГОНКА ЛЕГКОВА.ЛЮБОВЬ И ЛЫЖИ (2 этапа по 2,5 км, эстафета)</p>
+<div class="tw"><table><tr><th>Слоты</th><th>Стоимость</th></tr><tr><td>1-250</td><td>2500 рублей (с команды из 2 человек мужчина + женщина)</td></tr></table></div>
 <p>12.4 Детская Гонка проводится бесплатно для всех зарегистрировавшихся.</p>
-<p>12.5. При отмене  по независящим от организатора причинам плата
-за участие не возвращается.</p>
-<p>Возврат стартового взноса участникам, не вышедшим по каким-либо причинам
-на старт, не предусмотрен.</p>
-<h2>13. Получение стартовых комплектов</h2>
+<p>12.5. При отмене Фестиваля по независящим от организатора причинам плата за участие не возвращается.</p>
+<p>Возврат стартового взноса участникам, не вышедшим по каким-либо причинам на старт, не предусмотрен.</p>
+</section>
+<section class="ds" id="s13"><h2><span class="n">13</span>Получение стартовых комплектов</h2>
 <p>13.1 Выдача стартовых комплектов будет происходить по следующему графику:</p>
 <div class="tw"><table><tr><td>12 февраля 2027 г.</td><td>Зона ЭКСПО фестиваля лыжных гонок «Гонка Легкова Москва»</td><td>с 08:00 до 21:00</td></tr><tr><td>13 февраля 2027 г.</td><td>Зона ЭКСПО фестиваля лыжных гонок «Гонка Легкова Москва»</td><td>с 08:00 до 21:00</td></tr><tr><td>14 февраля 2027 г.</td><td>Зона ЭКСПО фестиваля лыжных гонок «Гонка Легкова Москва»</td><td>С 08:00 до 11:30</td></tr></table></div>
-<p>Выдача стартовых комплектов осуществляется только при предъявлении документа, удостоверяющего личность, и оригинала медицинского заключения, требования
-к которому установлены в разделе IV «Требования к участникам и условия
-их допуска» настоящего Положения.</p>
+<p>Расписание работы зоны Экспо может быть изменено, актуальное расписание размещено на сайте <a href="https://legkov.sport.mos.ru" target="_blank" rel="noopener noreferrer">https://legkov.sport.mos.ru</a></p>
+<p>Выдача стартовых комплектов осуществляется только при предъявлении документа, удостоверяющего личность, и оригинала медицинского заключения, требования к которому установлены в <strong>разделе IV «Требования к участникам и условия их допуска»</strong> настоящего Положения.</p>
 <p>При получении стартового пакета участник обязан предоставить оригинал действующего медицинского заключения (справку о допуске к соревнованиям) организаторам гонки.</p>
-<p>Обратно медицинские заключения (справки о допуске к соревнованиям)
-не выдаются, поэтому участник может сдать копию, но только в случае предъявления оригинала.</p>
-<p>и старше получают свой стартовый пакет лично. При невозможности получить стартовый пакет, представитель участника может получить за него стартовый пакет при предъявлении доверенности и следующих документов:</p>
-<ul>
-<li>оригинала медицинского заключения о допуске к  (см. параграф 3);</li>
-<li>документа, удостоверяющего личность (паспорт, загранпаспорт, военный билет);</li>
-<li>документ, удостоверяющий личность ребенка (паспорт или свидетельство
-о рождении);</li>
-<li>подписанное заявление, в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает
-с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований.</li>
-</ul>
+<p>Обратно медицинские заключения (справки о допуске к соревнованиям) не выдаются, поэтому участник может сдать копию, но только в случае предъявления оригинала.</p>
+<p>Участники 18 лет и старше получают свой стартовый пакет лично. При невозможности получить стартовый пакет, представитель участника может получить за него стартовый пакет при предъявлении доверенности и следующих документов:</p>
+<ul><li>оригинала медицинского заключения о допуске к Фестивалю (см. параграф 3);</li><li>документа, удостоверяющего личность (паспорт, загранпаспорт, военный билет);</li><li>документ, удостоверяющий личность ребенка (паспорт или свидетельство о рождении);</li><li>подписанное заявление, в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований.</li></ul>
 <p>Образец доверенности размещен на сайте /legkov.sport.mos.ru.</p>
 <p>За участников младше 18-летнего возраста стартовые комплекты получают: родитель или законный представитель.</p>
 <p>За участников, заявленных от спортивных школ, стартовые комплекты получают тренеры.</p>
 <p>При получении стартового пакета за участников до 18 лет родитель, тренер или законный представитель обязан предоставить:</p>
-<ul>
-<li>оригинала медицинского заключения о допуске ребенка к  (см. параграф 3);</li>
-<li>документ, удостоверяющий личность (паспорт, загранпаспорт, военный билет);</li>
-<li>документ, удостоверяющий личность ребенка (паспорт или свидетельство
-о рождении);</li>
-<li>подписанное заявление, в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает
-с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований. Бланк заявления предоставляется организатором.</li>
-</ul>
-<h2>14. Согласие на обработку персональных данных и фото- и видеоматериалов</h2>
-<p>14.1 Организаторы проводят фото-видеосъемку мероприятия, в связи с чем организаторы имеют право использовать сделанные во время Мероприятия фото-
-и видеоматериалы по своему усмотрению, в том числе в рекламных, коммерческих,
-и других целях без письменного согласия участника.</p>
+<ul><li>оригинала медицинского заключения о допуске ребенка к Фестиваль (см. параграф 3);</li><li>документ, удостоверяющий личность (паспорт, загранпаспорт, военный билет);</li><li>документ, удостоверяющий личность ребенка (паспорт или свидетельство о рождении);</li><li>подписанное заявление, в соответствии с которым он берет на себя ответственность за состояние здоровья ребенка, подтверждает отсутствие у него противопоказаний, препятствующих участию в соревновании, а также полностью снимает с организаторов соревнований ответственность за возможный ущерб здоровью, полученный ребенком во время соревнований. Бланк заявления предоставляется организатором.</li></ul>
+</section>
+<section class="ds" id="s14"><span id="pd"></span><h2><span class="n">14</span>Согласие на обработку персональных данных и фото- и видеоматериалов</h2>
+<p>14.1 Организаторы проводят фото-видеосъемку мероприятия, в связи с чем организаторы имеют право использовать сделанные во время Мероприятия фото- и видеоматериалы по своему усмотрению, в том числе в рекламных, коммерческих, и других целях без письменного согласия участника.</p>
 <p>Регистрация участника на Фестиваль является автоматическим согласием участника на использование фото- и видеоматериалов с изображением участника.</p>
-<p>Регистрируясь на Фестиваль, участник соглашается с тем, что его данные, оставленные в анкете, могут использоваться организатором в различных целях,
-не являющимися предметом согласования с участником.</p>
+<p>Регистрируясь на Фестиваль, участник соглашается с тем, что его данные, оставленные в анкете, могут использоваться организатором в различных целях, не являющимися предметом согласования с участником.</p>
 <p>Регистрируясь на Фестиваль, участник соглашается с тем, что его данные, оставленные в анкете, могут использоваться или могут быть переданы организатором третьим лицам.</p>
-<p>Все данные участников и других пользователей хранятся в соответствии
-с законодательством Российской Федерации.</p>
+<p>Все данные участников и других пользователей хранятся в соответствии с законодательством Российской Федерации.</p>
 <p>Организаторы оставляют за собой право вносить изменения в программу проведения Мероприятия.</p>
 <p>Подробная информация о Мероприятии размещена на официальном сайте мероприятия legkovrace.ru.</p>
 <p>За информацию на других информационных ресурсах организатор Мероприятия ответственности не несет.</p>
-<p>Организатор оставляет за собой право изменять настоящее Положение
-и/или расписание Мероприятия при условии предварительного уведомления участников путем опубликования изменений на официальной странице Мероприятия,
-а также в официальных аккаунтах Мероприятия в социальных сетях.</p>
-<p>Факт регистрации на  является согласием участника с правилами данного регламента и использованием АНО РС  предоставленных участником персональных данных для целей информирования об изменениях в программе Соревнований, а также других целей, в том числе передачи данных третьим лицам,
-но не ограничиваясь ими.</p>
-<p>Факт регистрации на  является согласием на безотзывное, бессрочное и без выплаты какого-либо вознаграждения использование Организатором, а также любыми лицами, которые действуют с разрешения Организатора изображений и/или видеозаписей участника и предоставлением указанным лицам права воспроизводить, перерабатывать, распространять, обнародовать (в том числе, но не ограничиваясь указанным, в сети Интернет), а также использовать любыми иными способами, не запрещенным законом, как в цифровом, так и в любом другом виде, известном сейчас или изобретенном позже, в любой форме, целиком или фрагментарно, без ограничений
-на сопутствующее текстовое, звуковое и/или визуальное оформление, фотографии, видеозаписи и иные произведения, являющиеся результатом участия Участника
-в фото/видеосъемке, состоявшейся во время Соревнований.</p>
-<p><b>Данное Положение является официальным вызовом на .</b></p></main>
+<p>Организатор оставляет за собой право изменять настоящее Положение и/или расписание Мероприятия при условии предварительного уведомления участников путем опубликования изменений на официальной странице Мероприятия, а также в официальных аккаунтах Мероприятия в социальных сетях.</p>
+<p>Факт регистрации на Фестиваль является согласием участника с правилами данного регламента и использованием АНО РС «Гонка Легкова» предоставленных участником персональных данных для целей информирования об изменениях в программе Соревнований, а также других целей, в том числе передачи данных третьим лицам, но не ограничиваясь ими.</p>
+<p>Факт регистрации на Фестиваль является согласием на безотзывное, бессрочное и без выплаты какого-либо вознаграждения использование Организатором, а также любыми лицами, которые действуют с разрешения Организатора изображений и/или видеозаписей участника и предоставлением указанным лицам права воспроизводить, перерабатывать, распространять, обнародовать (в том числе, но не ограничиваясь указанным, в сети Интернет), а также использовать любыми иными способами, не запрещенным законом, как в цифровом, так и в любом другом виде, известном сейчас или изобретенном позже, в любой форме, целиком или фрагментарно, без ограничений на сопутствующее текстовое, звуковое и/или визуальное оформление, фотографии, видеозаписи и иные произведения, являющиеся результатом участия Участника в фото/видеосъемке, состоявшейся во время Соревнований.</p>
+<p style="text-align:center"><strong><strong>Данное Положение является официальным вызовом на Фестиваль.</strong></strong></p>
+</section>
+</div></main>
 <footer>
  <div class="wrap">
   <div class="ftop">
    <div class="fcol"><b>Участникам</b><a href="https://reg.legkovrace.ru/" target="_blank" rel="noopener">Регистрация</a><a href="./#program">Форматы</a><a href="./#map-sec">Карта трассы</a><a href="polozhenie.html">Положение</a></div>
-   <div class="fcol"><b>О Гонке</b><a href="./#past">Как это было</a><a href="./#history">Обращение Легкова</a><a href="./#friends">Друзья Гонки</a></div>
-   <div class="fcol"><b>Партнёрам</b><a href="./#partners">Партнёры</a><a href="mailto:info@legkovrace.ru">info@legkovrace.ru</a></div>
+   <div class="fcol"><b>О Гонке</b><a href="./#past">Как это было</a><a href="./#history">Обращение Легкова</a><a href="./#friends">Друзья Гонки</a><a href="./#partners">Партнёры</a></div>
+   <div class="fcol"><b>Контакты</b><a href="mailto:info@legkovrace.ru"><small>Общие вопросы</small>info@legkovrace.ru</a><a href="mailto:MN@legkovrace.ru"><small>Партнёрам</small>MN@legkovrace.ru</a><a href="mailto:press@legkovrace.ru"><small>СМИ</small>press@legkovrace.ru</a></div>
    <div class="fcol"><b>Мы в соцсетях</b><div class="soc"><a href="https://t.me/legkovrace" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="img/tg.svg" alt=""></a><a href="https://vk.com/legkovrace" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><img src="img/vk.svg" alt=""></a></div><a class="btn" href="https://reg.legkovrace.ru/" target="_blank" rel="noopener">Зарегистрироваться</a></div>
   </div>
-  <div class="fbot"><span>© 2015–2027 Гонка Легкова</span><span>12–14 февраля 2027 · Лужники, Москва</span><a href="politika.html">Политика конфиденциальности</a><a href="#" class="up" onclick="scrollTo({top:0,behavior:'smooth'});return false">Наверх ↑</a></div>
+  <div class="fbot"><span>© 2015–2027 Гонка Легкова</span><span>12–14 февраля 2027 · Лужники, Москва</span><a href="polozhenie.html#pd">Политика конфиденциальности</a><a href="#" class="up" onclick="scrollTo({top:0,behavior:'smooth'});return false">Наверх ↑</a></div>
  </div>
 </footer>
+
+
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function on(){var y=innerHeight*.3,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+addEventListener('scroll',on,{passive:true});on()})();
+</script>
 </body></html>
