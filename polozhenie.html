@@ -131,6 +131,16 @@ body{background:var(--ice)}
 @media(max-width:700px){.hero.sm .facts{grid-template-columns:1fr}}
 @media(max-width:1100px){.doc-wrap{grid-template-columns:1fr}.toc{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding:12px;border-radius:18px;gap:6px}.toc b{display:none}.toc a{flex:none;white-space:nowrap}}
 @media(max-width:640px){.ds{border-radius:20px}.ds h2{align-items:flex-start}}
+
+@media(max-width:1000px){
+ .ftop .fcol:nth-child(3){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:14px clamp(10px,2.6vw,32px)}
+ .ftop .fcol:nth-child(3) b{flex:0 0 100%;margin-bottom:0}
+ .ftop .fcol:nth-child(3) a{display:block;width:auto;padding:0;border:0;font-size:clamp(10px,2.85vw,15px)}
+ .ftop .fcol:nth-child(3) a small{font-size:clamp(9px,2.4vw,12px)}
+ .ftop .fcol:last-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+ .ftop .fcol:last-child b{flex:0 0 100%;margin-bottom:0}
+ .ftop .fcol:last-child .btn{flex:1;margin:0;width:auto;padding:16px 14px}
+}
 </style>
 </head>
 <body>

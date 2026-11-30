@@ -138,6 +138,16 @@ h2.sh:before{counter-increment:sec;content:counter(sec,decimal-leading-zero);fle
 @media(max-width:1000px){.bento{grid-template-columns:1fr}.ph{min-height:320px}.sheet{grid-template-columns:1fr}.sheet dl:first-child div:last-child{border-bottom:1px solid var(--ice2)}}
 @media(max-width:640px){.feat{grid-template-columns:1fr}.tx,.ph{border-radius:24px}}
 
+@media(max-width:1000px){
+ .ftop .fcol:nth-child(3){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:14px clamp(10px,2.6vw,32px)}
+ .ftop .fcol:nth-child(3) b{flex:0 0 100%;margin-bottom:0}
+ .ftop .fcol:nth-child(3) a{display:block;width:auto;padding:0;border:0;font-size:clamp(10px,2.85vw,15px)}
+ .ftop .fcol:nth-child(3) a small{font-size:clamp(9px,2.4vw,12px)}
+ .ftop .fcol:last-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+ .ftop .fcol:last-child b{flex:0 0 100%;margin-bottom:0}
+ .ftop .fcol:last-child .btn{flex:1;margin:0;width:auto;padding:16px 14px}
+}
+
 :root{--red:#c40a1a}.hero:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 88% 15%,#c40a1a55,transparent 55%)}</style>
 </head>
 <body class="">
