@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>document.write('<base href="'+(location.protocol==='file:'?'./':location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/':'/')+'">')</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' ; font-src 'self'; img-src 'self' data:; frame-src https://kinescope.io; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' ; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; frame-src https://kinescope.io https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="afc">html{display:none!important}</style><script>if(self===top){document.getElementById('afc').remove()}else{top.location=self.location}</script>
 
@@ -44,6 +44,7 @@ h1{font-size:clamp(22px,3vw,40px)!important}
 p{margin-left:auto!important;margin-right:auto!important}
 .btns{justify-content:center}
 </style>
+<meta name="yandex-verification" content="d64ddfb8a16562ba">
 </head>
 <body>
 <canvas id="s"></canvas>
@@ -66,5 +67,6 @@ function rs(){const w=innerWidth,h=innerHeight;cv.width=w*R;cv.height=h*R;x.setT
 rs();addEventListener('resize',rs);
 (function a(){const w=innerWidth,h=innerHeight;x.clearRect(0,0,w,h);F.forEach((f,i)=>{f.y+=f.s;f.w+=.008;f.x+=Math.sin(f.w)*.35+.15;if(f.y>h+5)F[i]=mk(w,h,-5);x.fillStyle=`rgba(255,255,255,${f.a})`;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});requestAnimationFrame(a)})();
 </script>
+<script src="js/consent.js"></script>
 </body>
 </html>

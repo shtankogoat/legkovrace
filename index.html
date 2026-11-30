@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://kinescope.io; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com; frame-src https://kinescope.io https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="afc">html{display:none!important}</style><script>if(self===top){document.getElementById('afc').remove()}else{top.location=self.location}</script>
 
@@ -49,7 +49,7 @@ html{scroll-behavior:smooth;scrollbar-color:var(--red) var(--navy)}
 ::selection{background:var(--red);color:#fff}
 :focus{outline:none}:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
 button{font:inherit;color:inherit}
-a,button,select,summary,label,[onclick],.card,.am,.pin,.info li,.vid,.soc a,.ph,.strip img,.stats div{cursor:pointer}
+a,button,select,summary,label,[onclick],.card,.pin,.info li,.vid,.soc a,.am,.pc,.partner-lead,.pn-lead,.ptab,.ctoast .cc,.ctoast .cx,.nav-toggle{cursor:pointer}
 input::placeholder{color:#8a94a6}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--w);line-height:1.5;overflow-x:hidden}
@@ -113,7 +113,7 @@ header a,header button,header nav{pointer-events:auto}
 /* letter */
 .letter{padding:120px 0 100px;background:var(--ice)}
 .lt{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:64px;align-items:center}
-.ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1100/1323;background:var(--navy)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(20,33,58,.95));color:#fff}
 .ph .cap b{font-family:Unbounded;font-size:20px;display:block}
@@ -358,7 +358,7 @@ footer .wrap{font-size:15px}
 @media(max-width:1000px){
  .lt,.mphead,.mapbox{grid-template-columns:1fr}
  .lt{gap:20px}.q{font-size:88px;height:34px;margin-bottom:6px}
- .ph{max-width:none;width:100%;aspect-ratio:16/10}.ph img{object-position:50% 18%}
+ .ph{max-width:none;width:100%;aspect-ratio:1100/1323;max-width:520px;margin:0 auto}
  .amb{grid-template-columns:repeat(3,1fr)}
  .grid6{grid-template-columns:repeat(2,1fr)}
  .hd .tag{display:none}
@@ -570,7 +570,7 @@ a.pn-t:hover{transform:translateY(-5px);box-shadow:0 24px 40px -24px rgba(20,33,
  .pn-media .pn-row.pn-t3{grid-template-columns:repeat(2,minmax(0,1fr))}.pn-media .pn-t{grid-column:1/-1}
  .pn-t3 .pn-t{height:112px}
 }
-@media(max-width:640px){.ph{aspect-ratio:4/5}.ph img{object-position:50% 50%}}
+@media(max-width:640px){.ph{max-width:none}}
 
 @media(max-width:1000px){
  .ftop .fcol:nth-child(3){grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:14px clamp(10px,2.6vw,32px)}
@@ -586,6 +586,7 @@ a.pn-t:hover{transform:translateY(-5px);box-shadow:0 24px 40px -24px rgba(20,33,
 .race-links a{background:rgba(196,10,26,0);transition:background-color .18s ease,color .18s ease}
 .race-links a:hover,.race-links a:focus-visible{background:var(--red);color:#fff}
 </style>
+<meta name="yandex-verification" content="d64ddfb8a16562ba">
 </head>
 <body>
 
@@ -619,7 +620,7 @@ a.pn-t:hover{transform:translateY(-5px);box-shadow:0 24px 40px -24px rgba(20,33,
 <section class="letter" id="letter">
  <div class="wrap lt">
   <div class="ph rv">
-   <img src="img/legkov.jpg" loading="lazy" decoding="async" width="640" height="960" alt="Александр Легков">
+   <img src="img/legkov.jpg?v=4" loading="lazy" decoding="async" width="1100" height="1323" alt="Александр Легков">
    <div class="cap"><b>Александр Легков</b><span>Олимпийский чемпион Сочи-2014 и основатель Гонки</span></div>
   </div>
   <div class="rv" id="history">
@@ -1121,5 +1122,6 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('cmail'));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');done()}catch(x){}}});
 })();
 </script>
+<script src="js/consent.js"></script>
 </body>
 </html>
