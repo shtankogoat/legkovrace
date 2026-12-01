@@ -639,10 +639,10 @@ a.pn-t:hover{transform:translateY(-5px);box-shadow:0 24px 40px -24px rgba(20,33,
   <div class="grid6">
    <a class="card hl rv" href="#program"><img src="img/img-02.jpg" alt="" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Лыжникам</h3><p>Выберите старт на скорость, 10 км или парную эстафету.</p></a>
    <a class="card rv" href="kids.html"><img src="img/img-07.jpg" alt="Юная участница Гонки Легкова с лыжами и медалью" style="object-position:50% 35%" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Детям</h3><p>Три дистанции по возрасту. Участие бесплатное по регистрации.</p></a>
-   <a class="card rv" href="#map-sec"><img src="img/spectators-card.jpg" alt="Болельщики на трибунах Гонки Легкова" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Зрителям</h3><p>Поддержите своих на трассе и посмотрите спринт профессионалов и эстафету звёзд.</p></a>
+   <a class="card rv" href="#map-sec"><img src="img/spectators-card.jpg?v=2" alt="Болельщики на трибунах Гонки Легкова" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Зрителям</h3><p>Поддержите своих на трассе и посмотрите спринт профессионалов и эстафету звёзд.</p></a>
    <a class="card rv" href="mailto:press@legkovrace.ru" data-contact="Для СМИ" data-mail="press@legkovrace.ru"><img src="img/img-05.jpg" alt="" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Медиа и прессе</h3><p>Запросите аккредитацию для освещения фестиваля.</p></a>
    <a class="card rv" href="https://reg.legkovrace.ru/" target="_blank" rel="noopener"><img src="img/img-06.jpg" alt="" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Волонтёрам</h3><p>Присоединяйтесь к команде, которая помогает провести фестиваль.</p></a>
-   <a class="card rv" href="mailto:MN@legkovrace.ru" data-contact="Партнёрам" data-mail="MN@legkovrace.ru"><img src="img/partners-card.jpg" alt="Партнёрские бренды в финишной зоне Гонки Легкова" style="object-position:65% 50%" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Партнёрам</h3><p>Обсудите с организаторами, как ваш бренд может участвовать в фестивале.</p></a>
+   <a class="card rv" href="mailto:MN@legkovrace.ru" data-contact="Партнёрам" data-mail="MN@legkovrace.ru"><img src="img/partners-card.jpg?v=2" alt="Партнёрские бренды в финишной зоне Гонки Легкова" style="object-position:65% 50%" loading="lazy" decoding="async"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><h3>Партнёрам</h3><p>Обсудите с организаторами, как ваш бренд может участвовать в фестивале.</p></a>
   </div>
  </div>
 </section>
@@ -933,13 +933,17 @@ a.pn-t:hover{transform:translateY(-5px);box-shadow:0 24px 40px -24px rgba(20,33,
 
 <script>
 
-// snow
-const c=document.getElementById('snow'),x=c.getContext('2d');let F=[];
-const R=Math.min(devicePixelRatio||1,2);
-function rs(){const w=c.offsetWidth,h=c.offsetHeight;c.width=w*R;c.height=h*R;x.setTransform(R,0,0,R,0,0);F=Array.from({length:Math.round(w*h/14000)},()=>mk(w,h,Math.random()*h))}
+// snow (light: pre-rendered sprite, DPR 1, paused when off-screen / tab hidden)
+const c=document.getElementById('snow'),x=c.getContext('2d');let F=[],snowOn=true,raf=0;
+const SP=document.createElement('canvas');SP.width=SP.height=32;{const q=SP.getContext('2d'),g=q.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,32,32)}
+const touch=matchMedia('(hover:none)').matches;
+function rs(){const w=c.offsetWidth,h=c.offsetHeight;c.width=w;c.height=h;F=Array.from({length:Math.min(touch?45:110,Math.round(w*h/(touch?22000:14000)))},()=>mk(w,h,Math.random()*h))}
 function mk(w,h,y){const z=Math.random();return{x:Math.random()*w,y,r:.6+z*z*2.6,s:.25+z*1.1,a:.25+z*.6,w:Math.random()*6,dw:.004+Math.random()*.01}}
 let lw=innerWidth;rs();addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;rs()}});
-(function a(){const w=c.offsetWidth,h=c.offsetHeight;x.clearRect(0,0,w,h);F.forEach((f,i)=>{f.y+=f.s;f.w+=f.dw;f.x+=Math.sin(f.w)*.35+.15;if(f.y>h+5||f.x>w+5)F[i]=mk(w,h,-5);const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});requestAnimationFrame(a)})();
+function a(){raf=0;if(!snowOn||document.hidden)return;const w=c.width,h=c.height;x.clearRect(0,0,w,h);for(let i=0;i<F.length;i++){const f=F[i];f.y+=f.s;f.w+=f.dw;f.x+=Math.sin(f.w)*.35+.15;if(f.y>h+5||f.x>w+5){F[i]=mk(w,h,-5);continue}x.globalAlpha=f.a;const d=f.r*2;x.drawImage(SP,f.x-f.r,f.y-f.r,d,d)}raf=requestAnimationFrame(a)}
+function go(){if(!raf&&snowOn&&!document.hidden)raf=requestAnimationFrame(a)}
+new IntersectionObserver(e=>{snowOn=e[0].isIntersecting;go()}).observe(c);
+document.addEventListener('visibilitychange',go);go();
 
 // video
 document.getElementById('vid').onclick=e=>{e.preventDefault();const v=e.currentTarget;v.innerHTML='<iframe src="https://kinescope.io/embed/vTECzWh66q5gbszVk2PKrT?autoplay=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Видео Гонки Легкова"></iframe>';v.onclick=null};
