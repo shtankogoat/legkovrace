@@ -2,11 +2,11 @@
 <!-- PLACEHOLDER domain: replace https://legkovrace.ru/ with the real domain -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://legkovrace.ru/</loc><lastmod>2026-11-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://legkovrace.ru/speed.html</loc></url>
-<url><loc>https://legkovrace.ru/amateurs.html</loc></url>
-<url><loc>https://legkovrace.ru/love.html</loc></url>
-<url><loc>https://legkovrace.ru/kids.html</loc></url>
-<url><loc>https://legkovrace.ru/pro.html</loc></url>
-<url><loc>https://legkovrace.ru/stars.html</loc></url>
-<url><loc>https://legkovrace.ru/polozhenie.html</loc></url>
+<url><loc>https://legkovrace.ru/speed</loc></url>
+<url><loc>https://legkovrace.ru/amateurs</loc></url>
+<url><loc>https://legkovrace.ru/love</loc></url>
+<url><loc>https://legkovrace.ru/kids</loc></url>
+<url><loc>https://legkovrace.ru/pro</loc></url>
+<url><loc>https://legkovrace.ru/stars</loc></url>
+<url><loc>https://legkovrace.ru/polozhenie</loc></url>
 </urlset>
