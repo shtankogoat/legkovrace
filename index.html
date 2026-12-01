@@ -960,7 +960,7 @@ const A=[['Nagorny.png','Никита Нагорный',['Олимпийский
 ['Cherezov.jpg','Иван Черезов',['Трёхкратный чемпион мира в эстафете','Двукратный призёр Олимпийских игр в эстафете','Заслуженный мастер спорта России']],
 ['Chernousov.jpg','Илья Черноусов',['Бронзовый призёр зимних Олимпийских игр 2014 г. в марафоне','Бронзовый призёр чемпионата мира 2011 г. в скиатлоне','Заслуженный мастер спорта России']],
 ['Borzakovsky.png','Юрий Борзаковский',['Олимпийский чемпион по лёгкой атлетике']]];
-document.getElementById('amb').innerHTML=A.map(a=>`<div class="am rv"><div class="im"><img src="img/${a[0]}" alt="${a[1]}" loading="lazy" decoding="async"></div><div class="t"><b>${a[1]}</b>${a[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+var _amb=document.getElementById('amb');if(_amb)_amb.innerHTML=A.map(a=>`<div class="am rv"><div class="im"><img src="img/${a[0]}" alt="${a[1]}" loading="lazy" decoding="async"></div><div class="t"><b>${a[1]}</b>${a[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
 
 // Course landmarks and direction arrows
 const P=[
